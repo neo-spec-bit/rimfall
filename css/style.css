@@ -1,0 +1,38 @@
+:root{--bg:#e9e4d4;--ink:#22302f;--panel:#f4efe0;--accent:#d8452b;--bar:#d6cfba;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141c1e;--ink:#efe9d8;--panel:#233236;--accent:#ee6a4f;--bar:#33474c}}
+:root[data-theme="dark"]{--bg:#141c1e;--ink:#efe9d8;--panel:#233236;--accent:#ee6a4f;--bar:#33474c}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-weight:500;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#stage{position:relative;width:100%;height:100%}
+canvas{display:block;width:100%;height:100%;cursor:crosshair}#o{position:absolute;inset:0;pointer-events:none}
+h1{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:56px;line-height:1;margin:0 0 10px;letter-spacing:.01em}
+#hud{position:absolute;left:12px;top:12px;width:210px;color:#efe9d8;pointer-events:none}
+#hud .row{display:flex;justify-content:space-between;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:26px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#hud .lab{font-size:13px;margin:6px 0 2px;opacity:.85}
+.bar{height:10px;background:rgba(0,0,0,.45);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:#7fd6a4}
+.bar.b2 i{background:#f2c230}.bar.b3 i{background:#e4573d}
+#banner{position:absolute;left:0;right:0;top:22%;text-align:center;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(48px,12vw,110px);color:#efe9d8;text-shadow:0 4px 0 rgba(0,0,0,.4);opacity:0;pointer-events:none}
+#banner.show{animation:b 1.9s ease-out}
+@keyframes b{0%{opacity:0;transform:scale(1.25)}15%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,14,15,.55);padding:16px}
+#ov .card{background:var(--panel);color:var(--ink);max-width:400px;padding:28px 28px 24px;border-radius:6px;border-left:10px solid var(--accent)}
+#ov p{margin:0 0 10px;line-height:1.45;font-size:17px}
+#ov .small{font-size:14px;opacity:.8}
+button{font:inherit;font-weight:600;font-size:18px;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:12px 22px;cursor:pointer;margin-top:8px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#touch{position:absolute;left:0;right:0;bottom:12px;display:none;align-items:flex-end;justify-content:space-between;padding:0 14px;pointer-events:none}
+#touch div{display:flex;gap:12px;pointer-events:auto}#touch div:last-child{flex-wrap:wrap;width:128px;justify-content:flex-end}
+#touch b{width:58px;height:58px;border-radius:50%;background:rgba(239,233,216,.22);border:2px solid rgba(239,233,216,.55);color:#efe9d8;display:flex;align-items:center;justify-content:center;font-family:'Big Shoulders Display',Impact,sans-serif;font-size:16px}
+#touch b.on{background:rgba(239,233,216,.5)}
+@media (pointer:coarse){#touch{display:flex}}
+#lb{position:absolute;right:12px;top:12px;min-width:150px;color:#efe9d8;font-size:15px;text-shadow:0 2px 0 rgba(0,0,0,.4);text-align:right;pointer-events:none}#lb button{pointer-events:auto;font-size:13px;padding:4px 10px;margin-top:8px}#ov .btns{display:flex;gap:10px;flex-wrap:wrap}button:disabled{opacity:.5;cursor:default}#ci{font:inherit;font-size:22px;letter-spacing:.25em;text-transform:uppercase;width:5.5em;padding:8px 10px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);user-select:text;-webkit-user-select:text}#hc{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:34px;letter-spacing:.08em;margin:6px 0}
+[hidden]{display:none!important}
+/* ---- additions for the CrazyGames build ---- */
+#shield{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(10,14,15,.72);color:#efe9d8;font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(26px,5vw,44px);text-align:center;padding:20px;cursor:pointer}
+#pl{margin:6px 0 10px;font-size:17px;line-height:1.5}
+#rs{min-height:1.4em}
+#rw{margin-top:6px}
+#hud .mtb,#hud #cb{pointer-events:auto;font-size:13px;padding:4px 10px;margin-top:8px;margin-right:6px}
+#ov .mtb{font-size:13px;padding:5px 12px;background:transparent;color:var(--ink);border:2px solid var(--ink);margin-top:12px}
+#ov .card{max-height:calc(100% - 24px);overflow:auto}

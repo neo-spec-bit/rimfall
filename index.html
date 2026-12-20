@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rimfall</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Rimfall: a 3D car combat arena. Ram rivals off a shrinking platform, grab ammo crates and fight online with friends.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<!-- CrazyGames SDK v3. It must be loaded from CrazyGames' own address (it only works on CrazyGames and localhost). -->
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<script src="vendor/three.min.js"></script>
+</head>
+<body>
+<div id="stage">
+<canvas id="c"></canvas><canvas id="o"></canvas>
+<div id="hud" hidden>
+<div class="row"><span id="wave">Wave 1</span><span id="score">0</span></div>
+<div class="lab">Armor</div><div class="bar"><i id="hp"></i></div>
+<div class="lab">Boost</div><div class="bar b2"><i id="bo"></i></div><div class="lab" id="am">Ammo 0</div><div class="bar b3"><i id="ht"></i></div><button id="cb">View: Chase</button><button class="mtb">Sound: on</button>
+</div>
+<div id="banner"></div>
+<div id="lb" hidden><div id="code" style="font-family:'Big Shoulders Display',Impact,sans-serif;font-size:22px;font-weight:800;letter-spacing:.12em"></div><div id="lbl"></div><button id="lv">Leave</button></div>
+<div id="touch"><div><b data-k="left">Left</b><b data-k="right">Right</b></div><div><b data-k="fire">Fire</b><b data-k="drift">Drift</b><b data-k="boost">Boost</b><b data-k="up">Gas</b></div></div>
+<div id="ov"><div class="card">
+<h1 id="ot">Rimfall</h1>
+<p id="op">The arena shrinks. Ram rivals into the pit before they do it to you.</p>
+<p class="small" id="oh">Drive with WASD or arrow keys. Shift drifts and Space boosts. Aim your roof guns with the mouse, or drag on the screen on a phone, and fire with a click, F or the Fire pad. You start with no ammo, so grab the crates: yellow is ammo, red adds power shots, blue adds a shield. Press C or tap View to switch cameras, P to pause.</p>
+<div class="btns" id="mb"><button id="go">Solo waves</button><button id="gl">Online derby</button></div>
+<div class="btns" id="rw" hidden><button id="rv" hidden>Revive (watch an ad)</button><button id="ra">Start with 40 ammo (watch an ad)</button></div>
+<div id="om" hidden>
+<div class="btns" id="mc"><button id="qm">Quick match</button><button id="hb">Create private room</button><button id="jb">Join with code</button></div>
+<div id="jr" hidden><div class="btns"><input id="ci" maxlength="4" placeholder="Code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="jg">Join</button></div></div>
+<div id="rl" hidden><div id="hc"></div><div id="pl"></div><p class="small" id="rs"></p><div class="btns"><button id="hs" hidden>Start match</button><button id="iv">Copy invite link</button></div></div>
+<div class="btns"><button id="ob">Back</button></div><p class="small" id="om-msg"></p>
+</div>
+<p class="small" id="on"></p>
+<button class="mtb">Sound: on</button>
+</div></div>
+<div id="shield" hidden><div id="sht"></div></div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/cg.js"></script>
+<script src="js/net.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
