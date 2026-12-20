@@ -61,7 +61,7 @@ async function goOnline(kind,code,noAd){
  if(CG.busy)return;
  if(!Net.configured()){msg('Online play is not set up in this build (no server address).');return}
  msg('Connecting...');
- try{if(!noAd)await adBreak();await Net.connect()}catch(e){msg('Could not reach the game server. Check your connection and try again.');return}
+ try{if(!noAd)await adBreak();await Net.connect(sec=>msg('Waking up the game server... '+sec+' s. A free server can take up to a minute.'))}catch(e){msg('Could not reach the game server. Check your connection and try again.');return}
  if(Net.room){Net.leave();CG.leftRoom()}
  inLobby=true;
  if(kind==='quick')Net.quick();else if(kind==='create')Net.create();else Net.join(code);
@@ -123,7 +123,7 @@ async function boot(){
  Net.name=(await CG.username())||'';
  $('rw').hidden=!CG.adsOK();
  if(!Net.configured()){$('gl').disabled=true;$('on').textContent='Online multiplayer is not available in this build yet (no server address set). Solo mode works.'}
- Net.on('room',onRoom);Net.on('snap',onSnap);Net.on('ev',onEv);Net.on('err',m=>{msg(m);if(!Net.room)inLobby=false});
+ Net.wake();Net.on('room',onRoom);Net.on('snap',onSnap);Net.on('ev',onEv);Net.on('err',m=>{msg(m);if(!Net.room)inLobby=false});
  Net.on('close',()=>{if(inLobby||mode==='online')leaveOnline('Lost connection to the game server.')});
  CG.onJoinRoom(c=>{if(Net.room)leaveOnline();goOnline('join',c,true)});
  const inv=CG.inviteRoom();if(inv)goOnline('join',inv,true);else if(CG.instantMP)goOnline('create',null,true);

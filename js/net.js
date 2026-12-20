@@ -19,12 +19,29 @@
     on(type, fn) { this.h[type] = fn; },
     emit(type, a) { try { this.h[type] && this.h[type](a); } catch (e) { console.error('[Net] handler', type, e); } },
 
-    connect() {
+    /* Wakes a sleeping free server (Render free plans sleep after 15 min). Safe to call any time. */
+    wake() {
+      try { if (typeof fetch === 'function' && this.configured()) fetch(this.url.replace(/^wss:/, 'https:').replace(/^ws:/, 'http:') + '/health', { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch (e) {}
+    },
+    /* Connects, retrying for up to ~80 s so a sleeping server has time to wake up.
+       onWait(seconds) lets the game show "waking up the server..." */
+    connect(onWait) {
       if (this.ready) return Promise.resolve();
       if (this._conn) return this._conn;
-      this._conn = new Promise((resolve, reject) => {
-        let ws; try { ws = new WebSocket(this.url); } catch (e) { this._conn = null; return reject(e); }
-        const timer = setTimeout(() => { try { ws.close(); } catch (e) {} }, 8000);
+      this.wake();
+      this._conn = (async () => {
+        const t0 = Date.now(); let err;
+        while (Date.now() - t0 < 80000) {
+          try { await this._try(10000); return; } catch (e) { err = e; if (onWait) onWait(Math.round((Date.now() - t0) / 1000)); await new Promise(r => setTimeout(r, 2500)); }
+        }
+        this._conn = null; throw err || new Error('timeout');
+      })();
+      return this._conn;
+    },
+    _try(ms) {
+      return new Promise((resolve, reject) => {
+        let ws; try { ws = new WebSocket(this.url); } catch (e) { return reject(e); }
+        const timer = setTimeout(() => { try { ws.close(); } catch (e) {} }, ms);
         ws.onopen = () => { this.ws = ws; ws.send(JSON.stringify({ t: 'hello', name: this.name })); };
         ws.onmessage = ev => {
           let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
@@ -34,12 +51,11 @@
         ws.onclose = () => {
           clearTimeout(timer);
           const was = this.ready;
-          this.ready = false; this._conn = null; this.ws = null; this.room = null; this.snap.clear(); this.crates = [];
-          if (was) this.emit('close'); else reject(new Error('connection failed'));
+          if (was) { this.ready = false; this._conn = null; this.ws = null; this.room = null; this.snap.clear(); this.crates = []; this.emit('close'); }
+          else reject(new Error('connection failed'));
         };
         ws.onerror = () => {};
       });
-      return this._conn;
     },
     _msg(m) {
       switch (m.t) {
